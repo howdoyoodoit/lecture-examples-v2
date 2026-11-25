@@ -8,7 +8,7 @@
 | 구분 | **방식 1. Facade** | **방식 2. API 호출(HTTP)** |
 |---|---|---|
 | 진입점 | `POST /orders/facade` | `POST /orders/api` |
-| 구현 | [`OrderFacade`](src/main/java/com/growmighty/lectures/firstday/tangledmonolith/order/application/OrderFacade.java) | [`OrderApiService`](src/main/java/com/growmighty/lectures/firstday/tangledmonolith/order/application/OrderApiService.java) |
+| 구현 | [`OrderFacade`](src/main/java/com/growmighty/lectures/firstday/order/application/OrderFacade.java) | [`OrderApiService`](src/main/java/com/growmighty/lectures/firstday/order/application/OrderApiService.java) |
 | 주입받는 것 | 상대 도메인의 **Service 빈** (`ProductService`, `PaymentService`, `UserService`) | 주문이 정의한 **Port** (`ProductPort`, `PaymentPort`) |
 | 상대 타입 의존 | 상대 DTO(`ProductInfo`, `PaymentInfo`)를 그대로 import | 주문 소유 타입(`ProductSnapshot`, `PaymentResult`)으로 번역 |
 | 호출 방식 | 같은 JVM, 직접 메서드 호출(동기) | RestClient 로 HTTP 요청(동기) |
