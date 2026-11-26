@@ -5,8 +5,8 @@ import com.growmighty.lectures.firstday.cart.application.dto.CartView;
 import com.growmighty.lectures.firstday.cart.domain.Cart;
 import com.growmighty.lectures.firstday.cart.domain.CartRepository;
 import com.growmighty.lectures.firstday.common.exception.EntityNotFoundException;
-import com.growmighty.lectures.firstday.product.application.ProductService;
-import com.growmighty.lectures.firstday.product.application.dto.ProductInfo;
+//import com.growmighty.lectures.firstday.product.application.ProductService;
+//import com.growmighty.lectures.firstday.product.application.dto.ProductInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,14 +15,16 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class CartService {
     private final CartRepository cartRepository;
-    private final ProductService productService;
+    //private final ProductService productService;
 
     @Transactional
     public CartView addItem(AddCartItemCommand command) {
-        ProductInfo product = productService.getProductInfo(command.productId());
+        //ProductInfo product = productService.getProductInfo(command.productId());
+        /*
         if (!product.isOrderable()) {
             throw new IllegalStateException("현재 구매할 수 없는 상품입니다. productId=" + command.productId());
         }
+         */
         Cart cart = cartRepository.findByUserId(command.userId())
                 .orElseGet(() -> Cart.create(command.userId()));
         cart.addItem(command.productId(), command.quantity());
