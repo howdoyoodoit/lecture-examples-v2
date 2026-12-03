@@ -18,4 +18,7 @@ dependencies {
 
     implementation 'org.springframework.cloud:spring-cloud-starter-config'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // ... 기존 의존성은 그대로 두고, 아래 한 줄만 추가 ...
+    implementation 'org.springframework.boot:spring-boot-starter-data-elasticsearch'
 }

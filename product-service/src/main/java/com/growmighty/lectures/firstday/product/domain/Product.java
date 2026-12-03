@@ -35,6 +35,9 @@ public class Product {
     @Lob
     private String description;
 
+    @Column(nullable = false)
+    private long salesCount;          // 판매량 — 랭킹 시그널
+
     private Product(Long sellerId, String name, BigDecimal price, Integer stockQuantity, String description) {
         validatePrice(price);
         if (stockQuantity == null || stockQuantity < 0) {
@@ -46,6 +49,7 @@ public class Product {
         this.stockQuantity = stockQuantity;
         this.description = description;
         this.status = stockQuantity == 0 ? ProductStatus.OUT_OF_STOCK : ProductStatus.ON_SALE;
+        this.salesCount = 0;
     }
 
     public static Product register(Long sellerId, String name, BigDecimal price, Integer stockQuantity, String description) {
@@ -64,6 +68,7 @@ public class Product {
                     "재고가 부족합니다. product=" + this.name + ", 재고=" + this.stockQuantity + ", 요청=" + quantity);
         }
         this.stockQuantity -= quantity;
+        this.salesCount += quantity;              // ★ 추가: 판매량은 랭킹 시그널
         if (this.stockQuantity == 0) {
             this.status = ProductStatus.OUT_OF_STOCK;
         }
@@ -74,6 +79,7 @@ public class Product {
             throw new IllegalArgumentException("복원 수량은 1개 이상이어야 합니다.");
         }
         this.stockQuantity += quantity;
+        this.salesCount = Math.max(0, this.salesCount - quantity);   // ★ 추가: 주문 취소 → 판매량 회수
         if (this.status == ProductStatus.OUT_OF_STOCK) {
             this.status = ProductStatus.ON_SALE;
         }
