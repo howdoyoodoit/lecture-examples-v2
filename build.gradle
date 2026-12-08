@@ -45,3 +45,19 @@ subprojects {
         useJUnitPlatform()
     }
 }
+
+// (루트 build.gradle — 직접 추가)
+ext {
+    springAiVersion = '2.0.0'      // ★ Boot 4.x 호환은 Spring AI 2.x 라인 — 반드시 2.0.0 GA(2026-06 출시) 이상! (M8 이하 마일스톤은 아래 think 프로퍼티가 없음)
+}
+
+subprojects {
+    // ...기존 내용은 그대로 두고, dependencyManagement에 한 줄만 추가...
+    dependencyManagement {
+        imports {
+            mavenBom org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES
+            mavenBom "org.springframework.cloud:spring-cloud-dependencies:2025.1.2"
+            mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"   // ★ 추가
+        }
+    }
+}
